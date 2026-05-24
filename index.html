@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>온결 프로젝트 | ON-GYEOL PROJECT 2050</title>
+  <!-- SEO Elements -->
+  <meta name="description" content="2050년 서울, 따뜻한 미래지향적 세대 연결 정서 시뮬레이션 게임 온결 프로젝트">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- GAME SCREEN WRAPPER (Strictly locked to 100vh) -->
+  <div class="full-screen-game-app">
+    
+    <!-- Background Particle Overlay -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Shared Game Header (Logo acts as home button) -->
+    <header class="app-header hidden-panel" id="shared-game-header">
+      <div class="logo-area" id="logo-home-trigger" style="cursor: pointer;" title="홈으로 돌아가기">
+        <span class="logo-dot"></span>
+        <h1>온결 프로젝트</h1>
+        <span class="subtitle-tag">ON-GYEOL PROJECT 2050</span>
+      </div>
+      <div class="system-status">
+        <span class="badge badge-date" id="header-day">DAY 1</span>
+        <span class="badge badge-level" id="header-level">어색한 사이 🍂</span>
+      </div>
+    </header>
+
+    <!-- ==========================================
+         VIEW 1: INTRO MENU VIEW
+         ========================================== -->
+    <section id="screen-intro" class="app-screen active-screen">
+      <!-- Left side: Immersive menus -->
+      <div class="intro-left-pane">
+        <!-- Header -->
+        <header class="menu-header">
+          <div class="menu-logo">
+            <span class="heart-icon">🧡</span>
+            <div class="logo-text-group">
+              <strong>ON-GYEOL PROJECT</strong>
+              <span>2050 세대 연결 시뮬레이션</span>
+            </div>
+          </div>
+          <div class="menu-nav-actions">
+            <button class="nav-icon-btn">🔔<span class="badge-dot-glow"></span></button>
+            <button class="nav-icon-btn">✉️</button>
+            <button class="nav-icon-btn">👤</button>
+          </div>
+        </header>
+
+        <!-- Sidebar Widgets and Center Title -->
+        <div class="intro-main-row">
+          <!-- Sidebar Widgets -->
+          <div class="menu-sidebar-widgets">
+            <!-- Alert widget -->
+            <div class="widget-card alert-widget glow-orange-border">
+              <div class="widget-header">
+                <span class="widget-icon">⚡</span>
+                <strong>온결 시스템 알림</strong>
+                <span class="badge-new">2EW</span>
+              </div>
+              <div class="widget-body">
+                <span class="alert-status">NEW</span>
+                <p>AI 매칭 제안 도착<br>지금 확인하시겠습니까?</p>
+                <span class="arrow-indicator">➔</span>
+              </div>
+            </div>
+
+            <!-- Stats widget -->
+            <div class="widget-card stats-widget">
+              <div class="widget-header">
+                <strong>오늘의 연결 통계</strong>
+                <span class="date-stamp-widget">2050.05.20</span>
+              </div>
+              <div class="widget-body-stats">
+                <div class="stat-row"><span>연결된 어르신</span><strong>12,847명</strong></div>
+                <div class="stat-row"><span>참여 청년</span><strong>8,215명</strong></div>
+                <div class="stat-row"><span>지역 공동체</span><strong>1,324개</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main center title -->
+          <div class="menu-center-block">
+            <div class="menu-heart-glow">
+              <svg viewBox="0 0 100 100" class="heart-svg">
+                <path d="M 50 85 C 50 85 15 60 15 35 C 15 18 28 8 45 8 C 50 8 50 12 50 12 C 50 12 50 8 55 8 C 72 8 85 18 85 35 C 85 60 50 85 50 85 Z" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h1 class="menu-main-title">온결</h1>
+            <h2 class="menu-sub-title">프로젝트</h2>
+            <span class="menu-english-subtitle">ON-GYEOL PROJECT 2050</span>
+
+            <div class="menu-narrative-card glass-card">
+              <p class="narrative-bold">2050년 서울.</p>
+              <p>사람들은 점점 더 연결되어 있었지만, 동시에 그 어느 때보다 외로웠습니다.</p>
+              <p class="highlight-narrative">고립된 노인, 지쳐가는 청년, 끊어진 공동체.</p>
+              <p>AI 기반 세대 연결 정책, ‘온결 프로젝트’를 시작합니다.</p>
+            </div>
+
+            <button id="btn-start-matching" class="btn btn-menu-primary glow-effect">
+              프로젝트 시작하기 <span class="arrow-right">➔</span>
+            </button>
+
+            <div class="menu-bottom-actions">
+              <button id="btn-show-worldview" class="btn-menu-pill">📖 세계관 보기</button>
+              <button id="btn-show-system" class="btn-menu-pill">📄 시스템 설명</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer mouse wheel -->
+        <footer class="menu-footer">
+          <div class="scroll-down-indicator">
+            <span>MOUSE SCROLL DOWN</span>
+            <div class="mouse-wheel"></div>
+          </div>
+        </footer>
+      </div>
+
+      <!-- Right side: Cinematic Kiosk -->
+      <div class="intro-right-pane">
+        <div class="cinematic-kiosk glass-card">
+          <div class="kiosk-header">
+            <span class="time-text">06:24 PM</span>
+            <span class="date-text">2050.05.20 (목)</span>
+          </div>
+          <div class="kiosk-weather">
+            <span>오늘의 날씨</span>
+            <strong>☀️ 24°C 맑음</strong>
+          </div>
+          <div class="kiosk-stats">
+            <span>연결 활성 지수</span>
+            <div class="kiosk-chart-box">
+              <strong>82%</strong>
+              <span class="status-up">UP</span>
+              <div class="kiosk-mini-chart">
+                <svg viewBox="0 0 100 40" class="mini-chart-svg">
+                  <path d="M 0 35 L 20 28 L 40 32 L 60 18 L 80 15 L 100 5" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="kiosk-handwriting">
+            <p>"연결은 따뜻한 희망이 됩니다" ❤️</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE GUIDE PANELS -->
+      <!-- 1. Worldview Guide -->
+      <div id="pane-worldview" class="guide-slide-panel glass-card">
+        <div class="guide-panel-header">
+          <button class="btn-back-menu" id="btn-close-worldview">← 돌아가기</button>
+          <div class="panel-header-title">
+            <h3>세계관</h3>
+            <p class="panel-header-subtitle">세계 최고 수준의 고령화 사회, 그리고 새로운 희망</p>
+          </div>
+        </div>
+        <div class="guide-panel-body">
+          <div class="guide-columns">
+            <div class="guide-column-card">
+              <h4 class="card-column-title col-orange">사회적 배경</h4>
+              <ul class="guide-widget-list">
+                <li><div class="guide-widget-item"><span>👴</span><div class="item-desc"><strong>독거노인의 사회적 고립</strong><p>우울감 및 외로움 심화, 공동체 붕괴</p></div></div></li>
+                <li><div class="guide-widget-item"><span>👨‍🎓</span><div class="item-desc"><strong>청년 실업 및 무기력</strong><p>장기 취업 준비, 사회적 역할 상실감</p></div></div></li>
+                <li><div class="guide-widget-item"><span>🔗</span><div class="item-desc"><strong>세대 갈등 심화</strong><p>세대 간 접점 감소, 상호 이해 부족</p></div></div></li>
+              </ul>
+            </div>
+            <div class="guide-column-card">
+              <h4 class="card-column-title col-gold">온결 프로젝트</h4>
+              <ul class="guide-widget-list">
+                <li><div class="guide-widget-item"><span>🤖</span><div class="item-desc"><strong>AI 매칭 시스템</strong><p>MatchMaker-2050 최적 쌍 연결</p></div></div></li>
+                <li><div class="guide-widget-item"><span>📅</span><div class="item-desc"><strong>30일 프로그램</strong><p>체계적 관계 형성 활동 스케줄</p></div></div></li>
+                <li><div class="guide-widget-item"><span>🏠</span><div class="item-desc"><strong>공동체 연결</strong><p>종료 후 지속 가능 복지망 확보</p></div></div></li>
+              </ul>
+            </div>
+            <div class="guide-column-card">
+              <h4 class="card-column-title col-green">핵심 가치</h4>
+              <ul class="guide-widget-list">
+                <li><div class="guide-widget-item"><span>💖</span><div class="item-desc"><strong>개인에서 관계로</strong><p>고립된 개인들이 이웃 온기로 맺어지는 과정</p></div></div></li>
+                <li><div class="guide-widget-item"><span>🌱</span><div class="item-desc"><strong>관계에서 공동체로</strong><p>1대1 맺음이 로컬 네트워크로의 확장</p></div></div></li>
+                <li><div class="guide-widget-item"><span>✨</span><div class="item-desc"><strong>기술의 따뜻함</strong><p>AI가 감성 온기를 중개하는 따스한 미래</p></div></div></li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-section">
+            <h4 class="section-title">프로젝트 타임라인</h4>
+            <div class="timeline-grid">
+              <div class="timeline-node-card">
+                <div class="circle-image-holder"><img src="timeline_week1.png" alt="1주차" class="timeline-thumb"><span class="week-tag">1주차</span></div>
+                <strong>어색한 만남</strong><p>첫 만남과 디지털 설정 도움</p>
+              </div>
+              <div class="timeline-node-card">
+                <div class="circle-image-holder"><img src="timeline_week2.png" alt="2주차" class="timeline-thumb"><span class="week-tag">2주차</span></div>
+                <strong>재능 교환</strong><p>김치전 부쳐 먹기 비법 카드 획득</p>
+              </div>
+              <div class="timeline-node-card">
+                <div class="circle-image-holder"><img src="timeline_week3.png" alt="3주차" class="timeline-thumb"><span class="week-tag">3주차</span></div>
+                <strong>갈등과 회복</strong><p>돌발 면접 약속 취소와 사과 사죄</p>
+              </div>
+              <div class="timeline-node-card">
+                <div class="circle-image-holder"><img src="timeline_week4.png" alt="4주차" class="timeline-thumb"><span class="week-tag">4주차</span></div>
+                <strong>공동체 연결</strong><p>지역 요리 복지관 집밥 교사 편입</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="guide-panel-footer">
+          <p class="quote-text">“ 연결은 기술로 시작되지만, 관계로 완성됩니다.<br><span>온결 프로젝트는 따뜻한 정서 공유를 만들어갑니다. ❤️</span> ”</p>
+        </div>
+      </div>
+
+      <!-- 2. System Guide -->
+      <div id="pane-system" class="guide-slide-panel glass-card">
+        <div class="guide-panel-header">
+          <button class="btn-back-menu" id="btn-close-system">← 돌아가기</button>
+          <div class="panel-header-title">
+            <h3>시스템 설명</h3>
+            <p class="panel-header-subtitle">따뜻한 AI 기술로 만들어가는 세대 연결 시스템 지표</p>
+          </div>
+        </div>
+        <div class="guide-panel-body">
+          <div class="guide-columns">
+            <div class="guide-column-card">
+              <h4 class="card-column-title col-orange">성장 관계 지표</h4>
+              <ul class="guide-widget-list">
+                <li><div class="guide-widget-item"><span>🧡</span><div class="item-desc"><strong>유대감 (Bond)</strong><p>정서 누적치. Ending C: 80% 이상 | Ending B: 40% 이상</p></div></div></li>
+                <li><div class="guide-widget-item"><span>🤝</span><div class="item-desc"><strong>신뢰도 (Trust)</strong><p>성실 약속 성취도. Ending C: 80% 이상 | Ending B: 40% 이상</p></div></div></li>
+              </ul>
+            </div>
+            <div class="guide-column-card">
+              <h4 class="card-column-title col-gold">정서 상태 역동</h4>
+              <ul class="guide-widget-list">
+                <li><div class="guide-widget-item"><span>🔥</span><div class="item-desc"><strong>외로움 (Loneliness)</strong><p>노인 고립도. Ending C: 20% 미만 | Ending B: 50% 미만</p></div></div></li>
+                <li><div class="guide-widget-item"><span>⚡</span><div class="item-desc"><strong>스트레스 (Stress)</strong><p>청년 피로도. Ending C: 20% 미만 | Ending B: 50% 미만</p></div></div></li>
+              </ul>
+            </div>
+            <div class="guide-column-card">
+              <h4 class="card-column-title col-green">프로젝트 성공 기준</h4>
+              <ul class="guide-widget-list" style="font-size: 0.65rem; line-height: 1.3; color: var(--clr-text-secondary);">
+                <li><strong>🎉 Ending C [대성공]</strong>: 유대/신뢰 80% 이상 & 외로움/스트레스 20% 미만</li>
+                <li><strong>🌤️ Ending B [성공]</strong>: 유대/신뢰 40% 이상 & 외로움/스트레스 50% 미만</li>
+                <li><strong>🌫️ Ending A [형식적 종료]</strong>: 위 기준 미달 시 발생</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-section">
+            <h4 class="section-title">온결 시뮬레이션 지표 주기</h4>
+            <div class="timeline-grid">
+              <div class="timeline-node-card">
+                <div class="circle-image-holder"><span class="number-tag">Day 1</span></div>
+                <strong>글자 크기 도움</strong><p>디지털 기기 설정 및 첫 친밀도 교류</p>
+              </div>
+              <div class="timeline-node-card">
+                <div class="circle-image-holder"><span class="number-tag">Day 7</span></div>
+                <strong>요리 재능 전수</strong><p>Gold 요리 Talent 획득 모달 가동</p>
+              </div>
+              <div class="timeline-node-card">
+                <div class="circle-image-holder"><span class="number-tag">Day 16</span></div>
+                <strong>믹스커피 대화</strong><p>취업 막막함과 고립 고민 위로 공유</p>
+              </div>
+              <div class="timeline-node-card">
+                <div class="circle-image-holder"><span class="number-tag">Day 23</span></div>
+                <strong>사과와 신뢰 재건</strong><p>갈등과 신뢰 하락을 사과로 극복 봉합</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="guide-panel-footer">
+          <p class="quote-text">“ AI는 만남을 준비하고, 인간은 아름다운 기적을 완성합니다. ⚙️ ”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 2: MATCHMAKING SCREEN
+         ========================================== -->
+    <section id="screen-matching" class="app-screen">
+      <div class="matching-container glass-card">
+        <div class="matching-header">
+          <div class="pulse-indicator"></div>
+          <h3>AI Matchmaker-2050 가동 중...</h3>
+          <p>정서 성향 및 라이프 패턴 다차원 매칭 연산을 진행합니다.</p>
+          <div class="matching-target-names">
+            <span>Senior: 박순자 (78)</span>
+            <span class="vs-heart">❤</span>
+            <span>Youth: 이준혁 (25)</span>
+          </div>
+        </div>
+        
+        <!-- Matching Terminal Logging Window -->
+        <div class="matching-analysis glass-card-nested" id="matching-log-box">
+          <!-- Populates organically via script.js delay timers -->
+        </div>
+
+        <!-- Matched Profiles Preview (Settlement Panels) -->
+        <div class="matched-profiles">
+          <!-- Park Soon-ja (Senior) Card -->
+          <div class="profile-preview-card senior-glow">
+            <div class="avatar-holder">
+              <svg viewBox="0 0 100 100" class="avatar-svg">
+                <circle cx="50" cy="50" r="48" fill="#fdf2e9" stroke="#f59e0b" stroke-width="2"/>
+                <path d="M 24 82 Q 35 48 50 48 T 76 82 Z" fill="#b45309" opacity="0.85"/>
+                <circle cx="50" cy="38" r="15" fill="#ffedd5"/>
+                <path d="M 33 34 Q 50 15 67 34 Q 69 24 50 18 T 31 32 Z" fill="#e2e8f0"/>
+                <circle cx="50" cy="18" r="8" fill="#cbd5e1"/>
+                <circle cx="42" cy="37" r="5" fill="none" stroke="#78350f" stroke-width="1.5"/>
+                <circle cx="58" cy="37" r="5" fill="none" stroke="#78350f" stroke-width="1.5"/>
+                <line x1="47" y1="37" x2="53" y2="37" stroke="#78350f" stroke-width="1.5"/>
+                <ellipse cx="42" cy="37" rx="1.5" ry="1.5" fill="#1e293b"/>
+                <ellipse cx="58" cy="37" rx="1.5" ry="1.5" fill="#1e293b"/>
+                <path d="M 44 46 Q 50 50 56 46" stroke="#b45309" stroke-width="2.2" fill="none"/>
+              </svg>
+            </div>
+            <div class="profile-info">
+              <h4>박순자 어르신 <span class="age-text">(78세)</span></h4>
+              <p class="region-text">📍 동대문구 거주</p>
+              <div class="tag-group">
+                <span class="tag tag-senior">요리</span>
+                <span class="tag tag-senior">재래시장</span>
+                <span class="tag tag-senior">따뜻한 대화</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="vs-heart" style="font-size: 2.2rem; display: flex; align-items: center; justify-content: center;">❤️</div>
+
+          <!-- Lee Jun-hyeok (Youth) Card -->
+          <div class="profile-preview-card youth-glow">
+            <div class="avatar-holder">
+              <svg viewBox="0 0 100 100" class="avatar-svg">
+                <circle cx="50" cy="50" r="48" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+                <path d="M 23 84 Q 35 48 50 48 T 77 84 Z" fill="#1e3a8a" opacity="0.9"/>
+                <circle cx="50" cy="38" r="15" fill="#fee2e2"/>
+                <path d="M 33 34 Q 50 18 67 34 Q 63 19 50 19 T 37 23 Z" fill="#0f172a"/>
+                <path d="M 33 34 L 35 27 L 41 32" stroke="#0f172a" stroke-width="2"/>
+                <ellipse cx="43" cy="37" rx="1.5" ry="2" fill="#1e293b"/>
+                <ellipse cx="57" cy="37" rx="1.5" ry="2" fill="#1e293b"/>
+                <path d="M 45 45 Q 50 49 55 45" stroke="#be123c" stroke-width="1.5" fill="none"/>
+              </svg>
+            </div>
+            <div class="profile-info">
+              <h4>이준혁 청년 <span class="age-text">(25세)</span></h4>
+              <p class="region-text">📍 동대문구 취준생</p>
+              <div class="tag-group">
+                <span class="tag tag-youth">요리 소통</span>
+                <span class="tag tag-youth">스마트 기기</span>
+                <span class="tag tag-youth">진로 모색</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Highly visible transition button appearing at the end of scan -->
+        <div class="matching-action" id="matching-action-zone">
+          <button id="btn-activate-connection" class="btn btn-primary btn-large glow-effect hidden-panel">
+            온결 연결망 활성화 ( Day 1 진입 ) ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 3: MAIN STORY GAMEPLAY SCREEN (No scroll! Perfectly proportioned)
+         ========================================== -->
+    <section id="screen-game" class="app-screen">
+      <!-- 3.1 Upper Dashboard metrics -->
+      <div class="dashboard-panel glass-card">
+        <!-- Relation indicator -->
+        <div class="relationship-status">
+          <div class="relation-level-wrapper">
+            <span class="indicator-label">관계 등급</span>
+            <strong id="relation-level-text" class="highlight-amber">어색한 사이 🍂</strong>
+          </div>
+          <div class="relation-gauges">
+            <div class="gauge-block">
+              <div class="gauge-header"><span>🧡 유대감 (Bond)</span><span id="val-bond">2 / 100</span></div>
+              <div class="gauge-track"><div class="gauge-fill fill-bond" id="bar-bond" style="width: 2%;"></div></div>
+            </div>
+            <div class="gauge-block">
+              <div class="gauge-header"><span>🤝 신뢰도 (Trust)</span><span id="val-trust">12 / 100</span></div>
+              <div class="gauge-track"><div class="gauge-fill fill-trust" id="bar-trust" style="width: 12%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Participants Status Metrics (Kept on top for quick overall gauge reference) -->
+        <div class="participants-mini-status">
+          <!-- Grandma -->
+          <div class="mini-card senior-glow">
+            <div class="mini-title">👵 박순자 어르신</div>
+            <div class="mini-metric">
+              <span>외로움 수치:</span>
+              <div class="mini-bar-container"><div class="mini-bar bar-lonely" id="bar-lonely" style="width: 86%;"></div></div>
+              <span id="val-lonely" class="metric-num">86/100</span>
+            </div>
+            <div class="mini-stats-row">
+              <span>경험 크레딧: <strong id="val-credit" class="highlight-amber">0 cp</strong></span>
+              <span>공동체 연결: <strong id="val-connect">0개</strong></span>
+            </div>
+          </div>
+          <!-- Youth -->
+          <div class="mini-card youth-glow">
+            <div class="mini-title">👦 이준혁 청년</div>
+            <div class="mini-metric">
+              <span>스트레스 수치:</span>
+              <div class="mini-bar-container"><div class="mini-bar bar-stress" id="bar-stress" style="width: 20%;"></div></div>
+              <span id="val-stress" class="metric-num">20/100</span>
+            </div>
+            <div class="mini-stats-row">
+              <span>봉사 코인: <strong id="val-coin" class="highlight-amber">0 VC</strong></span>
+              <span>책임감 수치: <strong id="val-responsibility">10/100</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.2 Main dialogue theater layout (Slightly larger avatars, with integrated stat plates) -->
+      <div class="theater-panel glass-card">
+        <div class="day-overlay-badge" id="current-day-badge">Day 1</div>
+        
+        <div class="theater-stage">
+          <!-- Left Actor: Grandmother (Larger visual, integrated stats panel below) -->
+          <div class="actor-card senior-actor" id="actor-senior">
+            <div class="actor-avatar-shadow"></div>
+            <svg viewBox="0 0 100 100" class="stage-avatar-svg">
+              <circle cx="50" cy="50" r="48" fill="#fdf2e9" stroke="#f59e0b" stroke-width="2.5"/>
+              <path d="M 24 82 Q 35 48 50 48 T 76 82 Z" fill="#b45309" opacity="0.85"/>
+              <circle cx="50" cy="38" r="15" fill="#ffedd5"/>
+              <path d="M 33 34 Q 50 15 67 34 Q 69 24 50 18 T 31 32 Z" fill="#e2e8f0"/>
+              <circle cx="50" cy="18" r="8" fill="#cbd5e1"/>
+              <!-- Glasses -->
+              <circle cx="42" cy="37" r="5" fill="none" stroke="#78350f" stroke-width="1.5"/>
+              <circle cx="58" cy="37" r="5" fill="none" stroke="#78350f" stroke-width="1.5"/>
+              <line x1="47" y1="37" x2="53" y2="37" stroke="#78350f" stroke-width="1.5"/>
+              <ellipse cx="42" cy="37" rx="1.5" ry="1.5" fill="#1e293b"/>
+              <ellipse cx="58" cy="37" rx="1.5" ry="1.5" fill="#1e293b"/>
+              <path d="M 44 46 Q 50 50 56 46" stroke="#b45309" stroke-width="2.2" fill="none"/>
+            </svg>
+            <div class="actor-info-plate">
+              <span class="actor-tag senior-color">Senior</span>
+              <strong class="actor-name">박순자 어르신</strong>
+              <!-- Real-time integrated state panel -->
+              <div class="actor-mini-dashboard">
+                <div class="actor-db-row">
+                  <span>🔥 외로움</span>
+                  <strong id="actor-lonely-num">86/100</strong>
+                </div>
+                <div class="actor-db-bar-track">
+                  <div class="actor-db-bar-fill bar-lonely" id="actor-lonely-bar" style="width: 86%;"></div>
+                </div>
+                <div class="actor-db-credit">
+                  <span>🪙 cp: <strong id="actor-credit-num">0 cp</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Connection visualizer -->
+          <div class="stage-connection-effect">
+            <div class="glowing-node-center"></div>
+            <svg class="connection-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d="M 10 50 Q 50 20 90 50" stroke="#f97316" stroke-width="1.5" fill="none" stroke-dasharray="4" id="connecting-wave"/>
+            </svg>
+          </div>
+
+          <!-- Right Actor: Youth (Larger visual, integrated stats panel below) -->
+          <div class="actor-card youth-actor" id="actor-youth">
+            <div class="actor-avatar-shadow"></div>
+            <svg viewBox="0 0 100 100" class="stage-avatar-svg">
+              <circle cx="50" cy="50" r="48" fill="#f0fdf4" stroke="#4ade80" stroke-width="2.5"/>
+              <path d="M 23 84 Q 35 48 50 48 T 77 84 Z" fill="#1e3a8a" opacity="0.9"/>
+              <circle cx="50" cy="38" r="15" fill="#fee2e2"/>
+              <path d="M 33 34 Q 50 18 67 34 Q 63 19 50 19 T 37 23 Z" fill="#0f172a"/>
+              <path d="M 33 34 L 35 27 L 41 32" stroke="#0f172a" stroke-width="2"/>
+              <ellipse cx="43" cy="37" rx="1.5" ry="2" fill="#1e293b"/>
+              <ellipse cx="57" cy="37" rx="1.5" ry="2" fill="#1e293b"/>
+              <path d="M 45 45 Q 50 49 55 45" stroke="#be123c" stroke-width="1.5" fill="none"/>
+            </svg>
+            <div class="actor-info-plate">
+              <span class="actor-tag youth-color">Youth</span>
+              <strong class="actor-name">이준혁 청년</strong>
+              <!-- Real-time integrated state panel -->
+              <div class="actor-mini-dashboard">
+                <div class="actor-db-row">
+                  <span>⚡ 스트레스</span>
+                  <strong id="actor-stress-num">20/100</strong>
+                </div>
+                <div class="actor-db-bar-track">
+                  <div class="actor-db-bar-fill bar-stress" id="actor-stress-bar" style="width: 20%;"></div>
+                </div>
+                <div class="actor-db-credit">
+                  <span>🪙 VC: <strong id="actor-coin-num">0 VC</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SPLIT DIALOGUE BUBBLES SYSTEM (Left / Right / Center) -->
+        <div class="dialogue-theater-speech-bubbles">
+          <!-- 1. Left Bubble: Grandmother speaking (Milky Ivory Glass with Peach border) -->
+          <div class="speech-bubble-wrapper speech-left hidden-panel" id="chat-bubble-left">
+            <div class="speech-glass-card senior-bubble-border">
+              <div class="bubble-speaker senior-color-text">👵 박순자 어르신</div>
+              <p class="bubble-text" id="chat-text-left"></p>
+            </div>
+            <div class="speech-pointer-left"></div>
+          </div>
+
+          <!-- 2. Right Bubble: Youth speaking (Milky Ivory Glass with Green border) -->
+          <div class="speech-bubble-wrapper speech-right hidden-panel" id="chat-bubble-right">
+            <div class="speech-glass-card youth-bubble-border">
+              <div class="bubble-speaker youth-color-text">👦 이준혁 청년</div>
+              <p class="bubble-text" id="chat-text-right"></p>
+            </div>
+            <div class="speech-pointer-right"></div>
+          </div>
+
+          <!-- 3. Center Bubble: Narrator/System message (Milky Ivory Glass with Gold/Amber border) -->
+          <div class="speech-bubble-wrapper speech-center hidden-panel" id="chat-bubble-center">
+            <div class="speech-glass-card system-bubble-border">
+              <div class="bubble-speaker system-color-text">⚙️ 시스템 정서 분석</div>
+              <p class="bubble-text" id="chat-text-center"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Central anchored dialogue control buttons (Prev/Skip/Next) -->
+        <div class="dialogue-controls">
+          <button id="btn-dialogue-prev" class="btn-dialogue-nav btn-prev">◀ 이전 (Prev)</button>
+          <button id="btn-dialogue-skip" class="btn-dialogue-nav btn-skip">건너뛰기 (Skip)</button>
+          <button id="btn-dialogue-next" class="btn-dialogue-nav btn-next glow-border">다음 (Next) ◀ [Enter]</button>
+        </div>
+      </div>
+
+      <!-- 3.3 Dynamic Slider Up Custom Evaluator Board -->
+      <div id="custom-action-panel" class="custom-action-panel glass-card-nested hidden-panel">
+        <div class="custom-action-header">
+          <div class="sparkle-badge">💡 정서 교류 맞춤 계획 수립</div>
+          <h4>두 사람이 함께할 따뜻한 활동을 직접 제안해 주세요.</h4>
+        </div>
+        <div class="custom-input-group">
+          <input type="text" id="input-custom-activity" placeholder="예: '김치전 만들어 먹기', '글자 2배로 키우기', '믹스커피 설탕 3스푼 타 드리기'..." maxlength="50">
+          <button id="btn-submit-activity" class="btn btn-primary glow-effect">활동 제안</button>
+        </div>
+      </div>
+
+      <!-- Narrative brief card -->
+      <div class="narrative-brief glass-card">
+        <div class="brief-title">🗓️ 정서 기록</div>
+        <div class="brief-desc" id="current-brief-desc">
+          Day 1: 첫 만남. 순자님이 스마트폰 글씨 크기가 작아 카카오톡 메신저 읽기에 큰 어려움을 겪고 계십니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 4: ENDING SHOWCASE SCREEN
+         ========================================== -->
+    <section id="screen-ending" class="app-screen">
+      <div class="ending-container glass-card">
+        <div class="ending-header">
+          <div class="sparkles-container">✨ ✨ ✨</div>
+          <span class="ending-tag">30일간의 온결 프로젝트 시뮬레이션 결과</span>
+          <h2 id="ending-title" class="title-glow">🎉 [Ending C: 공동체 복귀 성공]</h2>
+          <p class="ending-subtitle">"진정한 가족을 이루다"</p>
+        </div>
+
+        <div class="ending-narrative glass-card-nested">
+          <p id="ending-text">
+            박순자 어르신은 이제 고독한 아파트 창가에서 외로이 노을을 보지 않습니다. 
+            준혁이가 알려준 스마트 기기를 통해 동네 주민들의 자랑인 김치전 요리 소모임 '동네 집밥 모임'의 리더가 되었기 때문입니다.
+            두 사람은 서로에 대한 깊은 신뢰와 사랑을 얻어, 느슨했던 AI 지원 제도를 넘어 삶의 소중한 의지가 되는 '진짜 가족'과 같은 연대를 지속해 나가게 되었습니다.
+          </p>
+        </div>
+
+        <!-- Ending Final Statistics Visualizer -->
+        <div class="final-stats-grid">
+          <div class="final-stat-box"><span class="label">최종 유대감 (Bond)</span><strong id="final-bond" class="value text-orange">92 / 100</strong></div>
+          <div class="final-stat-box"><span class="label">최종 신뢰도 (Trust)</span><strong id="final-trust" class="value text-gold">96 / 100</strong></div>
+          <div class="final-stat-box"><span class="label">순자님 최종 외로움</span><strong id="final-lonely" class="value text-muted">14 / 100</strong></div>
+          <div class="final-stat-box"><span class="label">준혁님 최종 스트레스</span><strong id="final-stress" class="value text-green">15 / 100</strong></div>
+          <div class="final-stat-box"><span class="label">순자님 획득 크레딧</span><strong id="final-credit" class="value text-orange">65 cp</strong></div>
+          <div class="final-stat-box"><span class="label">준혁님 봉사코인</span><strong id="final-coin" class="value text-gold">105 VC</strong></div>
+        </div>
+
+        <div class="ending-actions" style="display: flex; gap: 12px; justify-content: center; align-items: center; margin-top: 8px;">
+          <button id="btn-restart-simulation" class="btn btn-menu-pill" style="padding: 10px 20px; font-size: 0.82rem; font-weight: 700; width: auto; flex: none;">처음부터 다시 시뮬레이션하기</button>
+          <button id="btn-community-network" class="btn btn-primary glow-effect" style="padding: 12px 24px; font-size: 0.88rem; font-weight: 700; width: auto; flex: none;">🌐 온결 커뮤니티 연결망 추천</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- POPUP OVERLAY A: EVENT ACQUIRE TALENT CARD -->
+  <div id="modal-event-card" class="modal-overlay">
+    <div class="event-card-container">
+      <div class="card-glow-rays"></div>
+      <div class="sparkles-burst"></div>
+      
+      <div class="talent-card-gold glass-card">
+        <span class="card-grade">GOLD CLASS</span>
+        <div class="card-emblem">🍳</div>
+        <h3>요리 Talent Card 획득!</h3>
+        <hr class="card-line">
+        <strong class="card-title">집밥 기억 카드</strong>
+        <p class="card-owner">소유자: 박순자 어르신</p>
+        <div class="card-skills-box">
+          <span class="skill-pill">#김치전 황금 레시피</span>
+          <span class="skill-pill">#시장 명품 재료 고르기</span>
+          <span class="skill-pill">#3대 밑반찬 기술</span>
+        </div>
+        <p class="card-flavor">"준혁 학생, 내 김치전 레시피는 청년들이 맥주 안주로 먹기에도 기가 막혀. 비법을 다 알려줌세."</p>
+        
+        <div class="card-stats-boost">
+          <div class="boost-row"><span>🧡 유대감</span><strong>+16</strong></div>
+          <div class="boost-row"><span>🤝 신뢰도</span><strong>+13</strong></div>
+          <div class="boost-row"><span>🔥 외로움</span><strong>-10</strong></div>
+        </div>
+      </div>
+      
+      <button class="btn btn-primary glow-effect btn-card-ok" onclick="closeCardEventModal()">
+        재능 카드 가동 및 다음 단계 진행
+      </button>
+    </div>
+  </div>
+
+  <!-- POPUP OVERLAY B: CRISIS & RECOVERY EVENT MODAL -->
+  <div id="modal-event-crisis" class="modal-overlay">
+    <div class="modal-content glass-card crisis-modal-content">
+      <div class="crisis-icon-badge">🚨</div>
+      <h3>관계 돌발 위기 상황 발생 (Day 23)</h3>
+      <hr class="poetic-divider">
+      <div class="crisis-narrative">
+        <p class="warning-text"><strong>대기업 최종면접 돌발 예약</strong></p>
+        <p>이준혁 청년에게 꿈에 그리던 대기업 최종 면접 일정이 잡혔습니다.</p>
+        <p>하지만 공교롭게도 그 날은 <strong>박순자 어르신의 종합병원 정밀 검사 약속일</strong>이었습니다.</p>
+        <br>
+        <p>결국 준혁이는 면접장에 참석하느라 동행 약속을 하루 앞두고 취소하게 되었고, 순자님은 쓸쓸히 집으로 돌아갔습니다.</p>
+        <div class="stat-loss-alert">
+          <span>📉 [신뢰 하락] 신뢰 수치 -30 | 유대감 -18 | 외로움 +18 상승</span>
+        </div>
+      </div>
+      <div class="recovery-box glass-card-nested">
+        <p><strong>❤️ [회복 미션 가동]</strong></p>
+        <p>준혁이는 면접이 끝난 직후 진심 가득한 손글씨 사과 편지와 함께, 다음 날 아침 일찍 병원 예약 시간 30분 전에 순자님 댁 대문 앞을 지켜 서 있었습니다. 따뜻한 음료 한 잔과 함께 깊이 고개 숙여 사과합니다.</p>
+        <p class="success-text">"순자님, 제가 제 앞길에만 눈이 멀어 약속을 지키지 못했습니다. 정말 죄송합니다..."</p>
+      </div>
+      <button class="btn btn-primary glow-effect" onclick="closeCrisisModal()">
+        회복 미션 수락 및 용서 (수치 회복 적용)
+      </button>
+    </div>
+  </div>
+
+  <!-- POPUP OVERLAY C: COMMUNITY NETWORK RECOMMENDATION MODAL -->
+  <div id="modal-community-network" class="modal-overlay">
+    <div class="modal-content glass-card" style="max-width: 600px; padding: 24px; border: 2.5px solid var(--clr-sunset-orange) !important;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(251, 146, 60, 0.2); padding-bottom: 10px; margin-bottom: 16px;">
+        <h3 style="font-family: var(--font-serif); font-size: 1.3rem; color: var(--clr-amber-dark); margin: 0; display: flex; align-items: center; gap: 8px;">
+          <span>🌐</span> 온결 커뮤니티 로컬 연결망 추천
+        </h3>
+        <button onclick="closeCommunityModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--clr-text-muted);">×</button>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="glass-card-nested" style="padding: 12px 16px; background: rgba(255, 252, 248, 0.94); border: 1.5px dashed var(--clr-gold); border-radius: 12px;">
+          <strong style="font-size: 0.82rem; color: var(--clr-text-secondary); display: block; margin-bottom: 4px;">🎯 독거노인 보유 재능 분석</strong>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div id="community-talent-icon" style="font-size: 1.8rem;">🍳</div>
+            <div>
+              <h4 id="community-talent-name" style="font-family: var(--font-serif); font-size: 0.95rem; color: var(--clr-amber-dark); margin: 0;">[집밥 기억 카드] 요리 재능 보유</h4>
+              <p id="community-talent-desc" style="font-size: 0.72rem; color: var(--clr-text-muted); margin: 3px 0 0 0;">30일 시뮬레이션 동안 획득한 요리 지표 기반 추천 모임입니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size: 0.8rem; color: var(--clr-text-secondary); margin: 4px 0; font-weight: 600;">📍 어르신 댁(동대문구 관내) 주변 실시간 연계 소모임 리스트</p>
+
+        <!-- Recommended Group 1 -->
+        <div class="glass-card-nested" style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 12px; background: white; border: 1px solid rgba(251, 146, 60, 0.15);">
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <span style="font-size: 1.5rem; background: var(--clr-sunset-peach); padding: 6px; border-radius: 50%;">🧑‍🍳</span>
+            <div style="text-align: left;">
+              <strong id="group-title-1" style="font-size: 0.85rem; color: var(--clr-text-main);">은빛 집밥 요리 교실 (동대문 제1복지관)</strong>
+              <p id="group-desc-1" style="font-size: 0.7rem; color: var(--clr-text-muted); margin: 2px 0 0 0;">보유 재능: 요리 비법 전수 | 매주 수요일 오전 10시</p>
+            </div>
+          </div>
+          <button class="btn btn-menu-pill" style="font-size: 0.65rem; padding: 4px 8px; border-radius: 6px; margin: 0; width: auto; flex: none;" onclick="joinCommunityGroup(1)">연계 제안</button>
+        </div>
+
+        <!-- Recommended Group 2 -->
+        <div class="glass-card-nested" style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 12px; background: white; border: 1px solid rgba(251, 146, 60, 0.15);">
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <span style="font-size: 1.5rem; background: #e8f5e9; padding: 6px; border-radius: 50%;">🥗</span>
+            <div style="text-align: left;">
+              <strong id="group-title-2" style="font-size: 0.85rem; color: var(--clr-text-main);">우리 동네 청년 밥상 나눔회 (로컬 커뮤니티)</strong>
+              <p id="group-desc-2" style="font-size: 0.7rem; color: var(--clr-text-muted); margin: 2px 0 0 0;">대상: 1인 가구 청년 결식 예방 | 매주 토요일 오후 5시</p>
+            </div>
+          </div>
+          <button class="btn btn-menu-pill" style="font-size: 0.65rem; padding: 4px 8px; border-radius: 6px; margin: 0; width: auto; flex: none;" onclick="joinCommunityGroup(2)">연계 제안</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+        <button class="btn btn-primary glow-effect" style="font-size: 0.78rem; padding: 8px 16px; border-radius: 10px; width: auto; flex: none;" onclick="closeCommunityModal()">연결 완료 및 닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script File -->
+  <script src="script.js"></script>
+</body>
+</html>
